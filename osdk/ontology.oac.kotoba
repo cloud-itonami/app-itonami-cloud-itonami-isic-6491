@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-6491
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.financialleasingisic6491.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-6491")
+  (:iri-base "https://itonami.cloud/ns/financial-leasing-isic-6491#")
+
+  (class :financial-leasing-isic-6491/LeaseApplication
+    (:extends [:kotoba/Resource])
+    (:implements [:financial-leasing-isic-6491/DomainGovernedArtifact])
+    (:primary-key :financial-leasing-isic-6491/entityId)
+    (:required [:financial-leasing-isic-6491/entityId :financial-leasing-isic-6491/lesseeName :financial-leasing-isic-6491/lesseeJurisdiction :financial-leasing-isic-6491/requestedAmount :financial-leasing-isic-6491/leaseTermMonths :financial-leasing-isic-6491/submittedAt :financial-leasing-isic-6491/isComplete])
+    (:invariant "A lease application must have all mandatory intake fields populated before jurisdiction assessment can begin.")
+    (:meaning "Gatekeeper"))
+
+  (class :financial-leasing-isic-6491/JurisdictionAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:financial-leasing-isic-6491/DomainGovernedArtifact])
+    (:primary-key :financial-leasing-isic-6491/entityId)
+    (:required [:financial-leasing-isic-6491/entityId :financial-leasing-isic-6491/jurisdictionCode :financial-leasing-isic-6491/regulatoryStatus :financial-leasing-isic-6491/riskScore :financial-leasing-isic-6491/assessedAt :financial-leasing-isic-6491/isEligible])
+    (:invariant "No lease may proceed to credit screening if the jurisdiction regulatory status is 'prohibited'.")
+    (:meaning "Policy Rule"))
+
+  (class :financial-leasing-isic-6491/CreditworthinessScreening
+    (:extends [:kotoba/Resource])
+    (:implements [:financial-leasing-isic-6491/DomainGovernedArtifact])
+    (:primary-key :financial-leasing-isic-6491/entityId)
+    (:required [:financial-leasing-isic-6491/entityId :financial-leasing-isic-6491/creditScore :financial-leasing-isic-6491/screeningOutcome :financial-leasing-isic-6491/collateralValue :financial-leasing-isic-6491/screenedAt :financial-leasing-isic-6491/isProvisional])
+    (:invariant "Credit screening outcome of 'declined' blocks disbursement; 'referred' requires governor review.")
+    (:meaning "Decision Boundary"))
+
+  (class :financial-leasing-isic-6491/LeaseFundingDisbursement
+    (:extends [:kotoba/Resource])
+    (:implements [:financial-leasing-isic-6491/DomainGovernedArtifact])
+    (:primary-key :financial-leasing-isic-6491/entityId)
+    (:required [:financial-leasing-isic-6491/entityId :financial-leasing-isic-6491/disbursedAmount :financial-leasing-isic-6491/fundingSource :financial-leasing-isic-6491/disbursedAt :financial-leasing-isic-6491/repaymentSchedule :financial-leasing-isic-6491/isFullyRepaid])
+    (:invariant "Funds may only be disbursed when both jurisdiction assessment and credit screening are approved and the governor has not escalated.")
+    (:meaning "Authorization Gate"))
+
+  (class :financial-leasing-isic-6491/LeasingGovernor
+    (:extends [:kotoba/Resource])
+    (:implements [:financial-leasing-isic-6491/DomainGovernedArtifact])
+    (:primary-key :financial-leasing-isic-6491/entityId)
+    (:required [:financial-leasing-isic-6491/entityId :financial-leasing-isic-6491/governorName :financial-leasing-isic-6491/policyVersion :financial-leasing-isic-6491/lastAuditAt :financial-leasing-isic-6491/isActive :financial-leasing-isic-6491/escalationThreshold])
+    (:invariant "Once a lease registry entry reaches 'closed' phase, no further state transitions are permitted without explicit governor override.")
+    (:meaning "Audit Constraint"))
+
+  (class :financial-leasing-isic-6491/LeaseRegistryEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:financial-leasing-isic-6491/DomainGovernedArtifact])
+    (:primary-key :financial-leasing-isic-6491/entityId)
+    (:required [:financial-leasing-isic-6491/entityId :financial-leasing-isic-6491/leaseReference :financial-leasing-isic-6491/currentPhase :financial-leasing-isic-6491/registeredAt :financial-leasing-isic-6491/isArchived])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Immutable registry record tracking the lifecycle state of each lease from intake through disbursement."))
+
+  (relation :financial-leasing-isic-6491/applicationHasAssessment
+    (:from :financial-leasing-isic-6491/LeaseApplication)
+    (:to :financial-leasing-isic-6491/JurisdictionAssessment)
+    (:foreign-key :financial-leasing-isic-6491/entityId))
+
+  (relation :financial-leasing-isic-6491/applicationHasScreening
+    (:from :financial-leasing-isic-6491/LeaseApplication)
+    (:to :financial-leasing-isic-6491/CreditworthinessScreening)
+    (:foreign-key :financial-leasing-isic-6491/entityId))
+
+  (relation :financial-leasing-isic-6491/screeningLeadsToDisbursement
+    (:from :financial-leasing-isic-6491/CreditworthinessScreening)
+    (:to :financial-leasing-isic-6491/LeaseFundingDisbursement)
+    (:foreign-key :financial-leasing-isic-6491/entityId))
+
+  (relation :financial-leasing-isic-6491/governorOverseesRegistry
+    (:from :financial-leasing-isic-6491/LeasingGovernor)
+    (:to :financial-leasing-isic-6491/LeaseRegistryEntry)
+    (:foreign-key :financial-leasing-isic-6491/entityId))
+
+  (relation :financial-leasing-isic-6491/registryTracksApplication
+    (:from :financial-leasing-isic-6491/LeaseRegistryEntry)
+    (:to :financial-leasing-isic-6491/LeaseApplication)
+    (:foreign-key :financial-leasing-isic-6491/entityId))
+
+  (action :financial-leasing-isic-6491/submit-lease-application
+    (:target :financial-leasing-isic-6491/LeaseApplication)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new lease application record and transitions it to the intake phase."))
+
+  (action :financial-leasing-isic-6491/run-jurisdiction-assessment
+    (:target :financial-leasing-isic-6491/JurisdictionAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Executes the automated jurisdiction eligibility check for a lease application."))
+
+  (action :financial-leasing-isic-6491/execute-credit-screening
+    (:target :financial-leasing-isic-6491/CreditworthinessScreening)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Triggers the creditworthiness evaluation pipeline for a lessee."))
+
+  (action :financial-leasing-isic-6491/approve-and-disburse
+    (:target :financial-leasing-isic-6491/LeaseFundingDisbursement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Approves the lease and initiates fund disbursement after all gates pass."))
+
+  (action :financial-leasing-isic-6491/escalate-to-governor
+    (:target :financial-leasing-isic-6491/LeasingGovernor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Escalates a lease case to the governor when risk thresholds are exceeded."))
+
+  (action :financial-leasing-isic-6491/archive-registry-entry
+    (:target :financial-leasing-isic-6491/LeaseRegistryEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Archives a closed lease registry entry after final repayment or termination."))
+
+)
