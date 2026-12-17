@@ -1,6 +1,6 @@
-export { CreditworthinessScreening } from './objects/CreditworthinessScreening.js';
-export { JurisdictionAssessment } from './objects/JurisdictionAssessment.js';
-export { LeaseApplication } from './objects/LeaseApplication.js';
-export { LeaseFundingDisbursement } from './objects/LeaseFundingDisbursement.js';
-export { LeaseRegistryEntry } from './objects/LeaseRegistryEntry.js';
-export { LeasingGovernor } from './objects/LeasingGovernor.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isic6491ConceptNode } from './objects/Isic6491ConceptNode.js';
+export { Isic6491CrosswalkEdge } from './objects/Isic6491CrosswalkEdge.js';
+export { Isic6491Receipt } from './objects/Isic6491Receipt.js';
+export { Isic6491SchemeEntry } from './objects/Isic6491SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
