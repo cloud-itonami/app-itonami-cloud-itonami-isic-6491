@@ -1,23 +1,16 @@
-export {
-  approveAndDisburse,
-  archiveRegistryEntry,
-  escalateToGovernor,
-  executeCreditScreening,
-  runJurisdictionAssessment,
-  submitLeaseApplication,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  CreditworthinessScreening,
-  JurisdictionAssessment,
-  LeaseApplication,
-  LeaseFundingDisbursement,
-  LeaseRegistryEntry,
-  LeasingGovernor,
+  RepositoryAnchor,
+  Isic6491ConceptNode,
+  Isic6491CrosswalkEdge,
+  Isic6491Receipt,
+  Isic6491SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

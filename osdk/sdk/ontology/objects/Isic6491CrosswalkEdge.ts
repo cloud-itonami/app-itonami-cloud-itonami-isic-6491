@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { JurisdictionAssessment } from './JurisdictionAssessment.js';
-import type { CreditworthinessScreening } from './CreditworthinessScreening.js';
-import type { LeaseRegistryEntry } from './LeaseRegistryEntry.js';
+import type { Isic6491ConceptNode } from './Isic6491ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,29 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace LeaseApplication {
+export namespace Isic6491CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isComplete'
-    | 'leaseTermMonths'
-    | 'lesseeJurisdiction'
-    | 'lesseeName'
-    | 'requestedAmount'
-    | 'submittedAt'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly creditScreenings: CreditworthinessScreening.ObjectSet;
-    readonly jurisdictionAssessments: JurisdictionAssessment.ObjectSet;
-    readonly registryEntry: $SingleLinkAccessor<LeaseRegistryEntry>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic6491ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -49,15 +58,15 @@ export namespace LeaseApplication {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -73,39 +82,33 @@ export namespace LeaseApplication {
     /**
      *   property status: active
      *
-     *   display name: 'IsComplete'
+     *   display name: 'MappingRelation'
      */
-    readonly isComplete: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LeaseTermMonths'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly leaseTermMonths: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LesseeJurisdiction'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly lesseeJurisdiction: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LesseeName'
+     *   display name: 'TargetConceptCode'
      */
-    readonly lesseeName: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequestedAmount'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly requestedAmount: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SubmittedAt'
-     */
-    readonly submittedAt: $PropType['timestamp'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,35 +124,35 @@ export namespace LeaseApplication {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<LeaseApplication, LeaseApplication.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic6491CrosswalkEdge, Isic6491CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LeaseApplication.Props = keyof LeaseApplication.Props,
-  > = $Osdk.Instance<LeaseApplication, OPTIONS, K>;
+    K extends keyof Isic6491CrosswalkEdge.Props = keyof Isic6491CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic6491CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LeaseApplication.Props = keyof LeaseApplication.Props,
+    K extends keyof Isic6491CrosswalkEdge.Props = keyof Isic6491CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface LeaseApplication extends $ObjectTypeDefinition {
+export interface Isic6491CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'LeaseApplication';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic6491CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: LeaseApplication.ObjectSet;
-    props: LeaseApplication.Props;
-    linksType: LeaseApplication.Links;
-    strictProps: LeaseApplication.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'LeaseApplication';
-    description: 'A single lease intake record submitted by a lessee seeking financial leasing under ISIC 6491.';
-    displayName: 'Lease Application';
+    objectSet: Isic6491CrosswalkEdge.ObjectSet;
+    props: Isic6491CrosswalkEdge.Props;
+    linksType: Isic6491CrosswalkEdge.Links;
+    strictProps: Isic6491CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic6491CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-6491 concepts to external registries.';
+    displayName: 'ISIC-6491 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -157,20 +160,30 @@ export interface LeaseApplication extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      creditScreenings: $ObjectMetadata.Link<CreditworthinessScreening, true>;
-      jurisdictionAssessments: $ObjectMetadata.Link<JurisdictionAssessment, true>;
-      registryEntry: $ObjectMetadata.Link<LeaseRegistryEntry, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic6491ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,15 +193,15 @@ export interface LeaseApplication extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,39 +217,33 @@ export interface LeaseApplication extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsComplete'
+       *   display name: 'MappingRelation'
        */
-      isComplete: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LeaseTermMonths'
+       *   display name: 'OntologyVerificationState'
        */
-      leaseTermMonths: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LesseeJurisdiction'
+       *   display name: 'RepositoryAnchorId'
        */
-      lesseeJurisdiction: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LesseeName'
+       *   display name: 'TargetConceptCode'
        */
-      lesseeName: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequestedAmount'
+       *   display name: 'TargetSchemeCode'
        */
-      requestedAmount: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SubmittedAt'
-       */
-      submittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -250,21 +257,21 @@ export interface LeaseApplication extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.LeaseApplication';
+    rid: 'ri.Isic6491CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const LeaseApplication = {
+export const Isic6491CrosswalkEdge = {
   type: 'object',
-  apiName: 'LeaseApplication',
+  apiName: 'Isic6491CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.LeaseApplication',
+    rid: 'ri.Isic6491CrosswalkEdge',
   },
-} satisfies LeaseApplication & { internalDoNotUseMetadata: { rid: string } } as LeaseApplication;
+} satisfies Isic6491CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic6491CrosswalkEdge;
